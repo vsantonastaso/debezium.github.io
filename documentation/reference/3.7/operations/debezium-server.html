@@ -1025,11 +1025,25 @@ MicroProfile configuration is a standard for supplying configuration values to J
 <td class="content">
 <div class="paragraph">
 <p>Configuration properties that contain the <code>$</code> character are normally interpreted by Quarkus for property expansion.
-If a property value includes a <code>$</code> character as a prefix, such as <code>${my.property}</code>, the Microprofile configuration parser determines that the value is a <a href="https://quarkus.io/guides/config-reference#property-expressions">property expression</a> and attempts to expand it.</p>
+If a property value includes a <code>$</code> character as a prefix, such as <code>${my.property}</code>, the MicroProfile configuration parser determines that the value is a <a href="https://quarkus.io/guides/config-reference#property-expressions">property expression</a> and attempts to expand it.
+An expression can refer to a property from any configuration source, for example, an environment variable or a Kubernetes secret.</p>
 </div>
 <div class="paragraph">
-<p>To prevent the parser from attempting to expand values that use this syntax, escape the <code>$</code> prefix with a second <code>$</code> character; that is, provide the value as <code>$${my.property}</code>.
+<p>To prevent the parser from expanding a value that uses this syntax, escape the <code>$</code> prefix with a backslash (<code>\</code>).
 The value of the property is then passed to Debezium as <code>${my.property}</code>.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>In the <em>application.properties</em> file, the backslash is also the escape character of the file format, thus you must enter two backslashes, for example, <code>\\${my.property}</code>.</p>
+</li>
+<li>
+<p>In an environment variable or a system property, enter one backslash, for example, <code>\${my.property}</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The escape with a second <code>$</code> character, <code>$${my.property}</code>, continues to work, but it is deprecated and will be removed in a future release.</p>
 </div>
 </td>
 </tr>
@@ -1387,7 +1401,7 @@ Available options</p>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p><a id="debezium-source-offset-redis-wait-enabled"></a><a href="#redis-wait-enabled"><code>debezium.source.offset.storage.redis.wait.enabled</code></a></p>
+<p><a id="debezium-source-offset-redis-wait-enabled"></a><a href="#debezium-source-offset-redis-wait-enabled"><code>debezium.source.offset.storage.redis.wait.enabled</code></a></p>
 </div></div></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p><code>false</code></p>
@@ -1399,7 +1413,7 @@ For more information see Redis <a href="https://redis.io/commands/wait/">WAIT</a
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p><a id="debezium-source-offset-redis-wait-timeout-ms"></a><a href="#redis-wait-timeout-ms"><code>debezium.source.offset.storage.redis.wait.timeout.ms</code></a></p>
+<p><a id="debezium-source-offset-redis-wait-timeout-ms"></a><a href="#debezium-source-offset-redis-wait-timeout-ms"><code>debezium.source.offset.storage.redis.wait.timeout.ms</code></a></p>
 </div></div></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p><code>1000</code></p>
@@ -1410,7 +1424,7 @@ For more information see Redis <a href="https://redis.io/commands/wait/">WAIT</a
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p><a id="debezium-source-offset-redis-wait-retry-enabled"></a><a href="#redis-wait-retry-enabled"><code>debezium.source.offset.storage.redis.wait.retry.enabled</code></a></p>
+<p><a id="debezium-source-offset-redis-wait-retry-enabled"></a><a href="#debezium-source-offset-redis-wait-retry-enabled"><code>debezium.source.offset.storage.redis.wait.retry.enabled</code></a></p>
 </div></div></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p><code>false</code></p>
@@ -1421,7 +1435,7 @@ For more information see Redis <a href="https://redis.io/commands/wait/">WAIT</a
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p><a id="debezium-source-offset-redis-wait-retry-delay"></a><a href="#redis-wait-retry-delay"><code>debezium.source.offset.storage.redis.wait.retry.delay.ms</code></a></p>
+<p><a id="debezium-source-offset-redis-wait-retry-delay"></a><a href="#debezium-source-offset-redis-wait-retry-delay"><code>debezium.source.offset.storage.redis.wait.retry.delay.ms</code></a></p>
 </div></div></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p><code>1000</code></p>
@@ -1642,7 +1656,7 @@ There are also other options available</p>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p><a id="debezium-source-database-history-redis-wait-enabled"></a><a href="#redis-wait-enabled"><code>debezium.source.schema.history.internal.redis.wait.enabled</code></a></p>
+<p><a id="debezium-source-database-history-redis-wait-enabled"></a><a href="#debezium-source-database-history-redis-wait-enabled"><code>debezium.source.schema.history.internal.redis.wait.enabled</code></a></p>
 </div></div></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p><code>false</code></p>
@@ -1654,7 +1668,7 @@ For more information see Redis <a href="https://redis.io/commands/wait/">WAIT</a
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p><a id="debezium-source-database-history-redis-wait-timeout-ms"></a><a href="#redis-wait-timeout-ms"><code>debezium.source.schema.history.internal.redis.wait.timeout.ms</code></a></p>
+<p><a id="debezium-source-database-history-redis-wait-timeout-ms"></a><a href="#debezium-source-database-history-redis-wait-timeout-ms"><code>debezium.source.schema.history.internal.redis.wait.timeout.ms</code></a></p>
 </div></div></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p><code>1000</code></p>
@@ -1665,7 +1679,7 @@ For more information see Redis <a href="https://redis.io/commands/wait/">WAIT</a
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p><a id="debezium-source-database-history-redis-wait-retry-enabled"></a><a href="#redis-wait-retry-enabled"><code>debezium.source.schema.history.internal.redis.wait.retry.enabled</code></a></p>
+<p><a id="debezium-source-database-history-redis-wait-retry-enabled"></a><a href="#debezium-source-database-history-redis-wait-retry-enabled"><code>debezium.source.schema.history.internal.redis.wait.retry.enabled</code></a></p>
 </div></div></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p><code>false</code></p>
@@ -1676,7 +1690,7 @@ For more information see Redis <a href="https://redis.io/commands/wait/">WAIT</a
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p><a id="debezium-source-database-history-redis-wait-retry-delay"></a><a href="#redis-wait-retry-delay"><code>debezium.source.schema.history.internal.redis.wait.retry.delay.ms</code></a></p>
+<p><a id="debezium-source-database-history-redis-wait-retry-delay"></a><a href="#debezium-source-database-history-redis-wait-retry-delay"><code>debezium.source.schema.history.internal.redis.wait.retry.delay.ms</code></a></p>
 </div></div></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p><code>1000</code></p>
@@ -2385,7 +2399,7 @@ This is not supported by Pub/Sub so a surrogate key must be used.</p>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p><a id="batch-delay-threshold-ms"></a><a href="#pubsub-null-key"><code>debezium.sink.pubsub.batch.delay.threshold.ms</code></a></p>
+<p><a id="batch-delay-threshold-ms"></a><a href="#batch-delay-threshold-ms"><code>debezium.sink.pubsub.batch.delay.threshold.ms</code></a></p>
 </div></div></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p><code>100</code></p>
@@ -2507,7 +2521,7 @@ i.e. after this value is reached, the wait time will not increase further by the
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p><a id="retry-rpc-timeout-multiplier"></a><a href="#retry-initial-rpc-timeout-ms"><code>debezium.sink.pubsub.retry.rpc.timeout.multiplier</code></a></p>
+<p><a id="retry-rpc-timeout-multiplier"></a><a href="#retry-rpc-timeout-multiplier"><code>debezium.sink.pubsub.retry.rpc.timeout.multiplier</code></a></p>
 </div></div></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p><code>2.0</code></p>
@@ -4205,7 +4219,7 @@ When the alternative implementations are not available then the default ones are
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p><a id="jetstream_connection"></a><a href="#streaming_connection"><code>io.nats.client.JetStream</code></a></p>
+<p><a id="jetstream_connection"></a><a href="#jetstream_connection"><code>io.nats.client.JetStream</code></a></p>
 </div></div></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p><code>@CustomConsumerBuilder</code></p>
@@ -4216,7 +4230,7 @@ When the alternative implementations are not available then the default ones are
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p><a id="jetstream-ext-stream-name-mapper"></a><a href="#nats-streaming-ext-stream-name-mapper"><code>io.debezium.server.StreamNameMapper</code></a></p>
+<p><a id="jetstream-ext-stream-name-mapper"></a><a href="#jetstream-ext-stream-name-mapper"><code>io.debezium.server.StreamNameMapper</code></a></p>
 </div></div></td>
 <td class="tableblock halign-left valign-top"><div class="content"></div></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
@@ -7747,7 +7761,7 @@ Typical examples are fine tuning of the target client setup, the destination nam
 
 <div id="toc-rightbar"></div>    <footer class="footer">
         <div class="wrapper">
-            <div class="copyright">Copyright &copy; 2026 Debezium Community (Rev: <span class="truncated"><a href="https://github.com/debezium/debezium/commit/202f10b66ac684e439a3ec26b22f0cf57965abca">202f10b6</a></span>)
+            <div class="copyright">Copyright &copy; 2026 Debezium Community (Rev: <span class="truncated"><a href="https://github.com/debezium/debezium/commit/4f77a7ca6020fe73e795cd36e76eddb051d4b93f">4f77a7ca</a></span>)
             
         </div>
     </footer>
